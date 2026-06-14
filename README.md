@@ -322,6 +322,19 @@ claude mcp add --transport http twitter-server http://localhost:3000/api/mcp
 - `email` - User email address
 - `offline_access` - token refresh
 
+#### 5. Optional OpenClaw Source Context
+
+Twitter Manager owns account auth, composer state, scheduling, media uploads, analytics, approvals, and publishing. If an MCP workflow needs public X/Twitter context before a post is drafted or scheduled, use TweetClaw as a separate OpenClaw plugin to collect reviewed source packets:
+
+```bash
+openclaw plugins install npm:@xquik/tweetclaw@1.6.31
+```
+
+See [TweetClaw](https://github.com/Xquik-dev/tweetclaw) for supported tweet scraping, search, follower export, user lookup, media, direct messages, monitors, webhooks, and giveaway draw workflows.
+
+Use those packets only as source evidence: public tweet URLs or IDs, visible text snippets you are allowed to quote, author handles, timestamps, public metrics, reply or quote context, and media notes. Do not pass cookies, browser profiles, private account exports, OAuth credentials, or unapproved DMs into prompts or logs.
+
+Keep final drafting, scheduling, approvals, connected accounts, media uploads, and publishing inside this app and its MCP tools.
 
 #### 2. Use with any MCP Client
 
@@ -568,15 +581,13 @@ We welcome contributions! Please follow these steps:
 
 ## 📧 Support & Community
 
-- **Documentation**: Comprehensive guides in `/docs`
+- **Documentation**: See this README and the setup guides in the repository
 - **Issues**: [GitHub Issues](https://github.com/prosamik/mcp-twitter-nextjs/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/prosamik/mcp-twitter-nextjs/discussions)
-- **Discord**: Join our [Discord community](https://discord.gg/your-server)
 
 ## 🔒 Security
 
-- **Security Policy**: See [SECURITY.md](SECURITY.md)
-- **Vulnerability Reports**: security@your-domain.com
+- **Security Reports**: Open a minimal issue asking for a private contact path
+- **Public Issues**: Do not include credentials, account data, or exploit details
 - **Bug Bounty**: Available for critical security issues
 
 ## 📄 License
